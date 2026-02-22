@@ -133,7 +133,7 @@ flutter pub get
 Jalankan aplikasi:
 
 ```dart
-flutter run
+flutter run -d chrome
 ```
 
 ---
