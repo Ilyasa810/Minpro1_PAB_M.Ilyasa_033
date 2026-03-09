@@ -4,12 +4,22 @@ import '../../providers/team_provider.dart';
 import 'team_form_page.dart';
 
 class TeamDetailPage extends StatelessWidget {
-  final String teamId;
+  final int teamId;
 
   const TeamDetailPage({super.key, required this.teamId});
 
+  String _initialFromName(String name) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return '?';
+    return trimmed.substring(0, 1).toUpperCase();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final appBarBackground = Theme.of(context).colorScheme.surface;
+    final appBarForeground = Theme.of(context).colorScheme.onSurface;
+    final accentColor = Theme.of(context).colorScheme.primary;
+
     return Consumer<TeamProvider>(
       builder: (context, teamProvider, child) {
         final team = teamProvider.getTeamById(teamId);
@@ -18,8 +28,8 @@ class TeamDetailPage extends StatelessWidget {
           return Scaffold(
             appBar: AppBar(
               title: const Text('Detail Tim'),
-              backgroundColor: const Color.fromARGB(255, 0, 0, 0),
-              foregroundColor: Colors.white,
+              backgroundColor: appBarBackground,
+              foregroundColor: appBarForeground,
             ),
             body: const Center(
               child: Text('Tim tidak ditemukan'),
@@ -30,8 +40,8 @@ class TeamDetailPage extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             title: const Text('Detail Tim'),
-            backgroundColor: const Color.fromARGB(255, 0, 0, 0),
-            foregroundColor: Colors.white,
+            backgroundColor: appBarBackground,
+            foregroundColor: appBarForeground,
             actions: [
               IconButton(
                 icon: const Icon(Icons.edit),
@@ -54,11 +64,11 @@ class TeamDetailPage extends StatelessWidget {
                 Center(
                   child: CircleAvatar(
                     radius: 50,
-                    backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+                    backgroundColor: accentColor,
                     child: Text(
-                      team.name.substring(0, 1).toUpperCase(),
-                      style: const TextStyle(
-                        color: Colors.white,
+                      _initialFromName(team.name),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 40,
                         fontWeight: FontWeight.bold,
                       ),
@@ -78,12 +88,14 @@ class TeamDetailPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 _buildDetailCard(
-                  icon: Icons.stadium,
+                  context: context,
+                  icon: Icons.location_city,
                   label: 'Stadion',
-                  value: team.stadium,
+                  value: team.stadion,
                 ),
                 const SizedBox(height: 16),
                 _buildDetailCard(
+                  context: context,
                   icon: Icons.person,
                   label: 'Pemain Favorit',
                   value: team.favoritePlayer,
@@ -97,6 +109,7 @@ class TeamDetailPage extends StatelessWidget {
   }
 
   Widget _buildDetailCard({
+    required BuildContext context,
     required IconData icon,
     required String label,
     required String value,
@@ -107,7 +120,7 @@ class TeamDetailPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Icon(icon, size: 32, color: const Color.fromARGB(255, 0, 0, 0)),
+            Icon(icon, size: 32, color: Theme.of(context).colorScheme.primary),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
